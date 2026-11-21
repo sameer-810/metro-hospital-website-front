@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Doctor portrait placeholder">
+  <rect width="160" height="160" fill="#E2E8F0"/>
+  <circle cx="80" cy="62" r="28" fill="#94A3B8"/>
+  <path d="M28 160c0-32 23-52 52-52s52 20 52 52z" fill="#94A3B8"/>
+  <path d="M72 124h16v10h10v14H88v10H72v-10H62v-14h10z" fill="#FFFFFF"/>
+</svg>
