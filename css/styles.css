@@ -85,7 +85,7 @@ a:hover { color: var(--brand-dark); }
   left: 1rem; top: -4rem;
   z-index: 200;
   padding: 0.75rem 1rem;
-  background: var(--ink);
+  background: var(--footer-bg, var(--ink));
   color: #fff;
   border-radius: var(--radius-sm);
   transition: top 0.15s;
@@ -130,14 +130,14 @@ a:hover { color: var(--brand-dark); }
 .btn-lg { min-height: 54px; padding: 0.85rem 1.5rem; font-size: 1.0625rem; }
 .btn-block { width: 100%; }
 
-.btn-primary { background: var(--brand); color: #fff; }
-.btn-primary:hover { background: var(--brand-dark); color: #fff; }
+.btn-primary { background: var(--action-blue, var(--brand)); color: #fff; }
+.btn-primary:hover { background: var(--action-blue-hover, var(--brand-dark)); color: #fff; }
 
-.btn-emergency { background: var(--red); color: #fff; }
-.btn-emergency:hover { background: var(--red-dark); color: #fff; }
+.btn-emergency { background: var(--action-red, var(--red)); color: #fff; }
+.btn-emergency:hover { background: var(--action-red-hover, var(--red-dark)); color: #fff; }
 .btn-emergency:focus-visible { outline-color: var(--red-dark); }
 
-.btn-outline { background: #fff; color: var(--brand); border-color: var(--brand); }
+.btn-outline { background: var(--surface); color: var(--brand); border-color: var(--brand); }
 .btn-outline:hover { background: var(--brand-soft); color: var(--brand-dark); }
 
 .btn[disabled] { opacity: 0.75; cursor: progress; }
@@ -185,7 +185,7 @@ a:hover { color: var(--brand-dark); }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 .header-inner {
@@ -215,7 +215,7 @@ a:hover { color: var(--brand-dark); }
   width: 48px; height: 48px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 1.2rem;
   cursor: pointer;
@@ -244,7 +244,7 @@ a:hover { color: var(--brand-dark); }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(180deg, var(--brand-soft) 0%, #fff 100%);
+  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--surface) 100%);
   padding-block: 2.5rem 3rem;
 }
 .hero-inner { display: grid; gap: 2rem; }
@@ -274,7 +274,7 @@ a:hover { color: var(--brand-dark); }
 .trust-list .icon { color: var(--brand-light); }
 
 .hero-card {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -309,7 +309,7 @@ a:hover { color: var(--brand-dark); }
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -347,7 +347,7 @@ a:hover { color: var(--brand-dark); }
 .doctor-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -381,7 +381,7 @@ a:hover { color: var(--brand-dark); }
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
 }
 .facility p { margin: 0; }
 
@@ -419,7 +419,7 @@ a:hover { color: var(--brand-dark); }
 
 .form-panel {
   padding: 1.5rem 1.25rem;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -448,7 +448,7 @@ a:hover { color: var(--brand-dark); }
   padding: 0.65rem 0.8rem;
   border: 1.5px solid #94A3B8;
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
 }
@@ -527,7 +527,7 @@ a:hover { color: var(--brand-dark); }
   width: 56px; height: 56px;
   margin-bottom: 1rem;
   border-radius: 50%;
-  background: var(--brand);
+  background: var(--action-blue, var(--brand));
   color: #fff;
   font-size: 1.5rem;
 }
@@ -584,7 +584,7 @@ a:hover { color: var(--brand-dark); }
   width: 64px; height: 64px;
   margin-bottom: 1rem;
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   color: var(--red);
   font-size: 1.75rem;
   box-shadow: var(--shadow);
@@ -594,7 +594,7 @@ a:hover { color: var(--brand-dark); }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--ink);
+  background: var(--footer-bg, var(--ink));
   color: #CBD5E1;
   padding-top: 3rem;
   font-size: 1rem;
@@ -619,7 +619,7 @@ a:hover { color: var(--brand-dark); }
   width: 68px; height: 52px;
   padding: 6px 8px;
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
 }
 .footer-brand .brand-text span:last-child { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .footer-services { color: #fff; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -641,7 +641,7 @@ a:hover { color: var(--brand-dark); }
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.15);
 }
 .mobile-bar-btn {
@@ -659,8 +659,8 @@ a:hover { color: var(--brand-dark); }
 }
 .mobile-bar-btn:hover { color: #fff; }
 .mobile-bar-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
-.mobile-bar-emergency { background: var(--red); }
-.mobile-bar-book { background: var(--brand); }
+.mobile-bar-emergency { background: var(--action-red, var(--red)); }
+.mobile-bar-book { background: var(--action-blue, var(--brand)); }
 
 /* ---------- Modals ---------- */
 .modal {

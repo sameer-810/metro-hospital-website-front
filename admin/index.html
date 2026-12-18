@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Staff portal | Metro Hospital</title>
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/api-config.js" defer></script>
+  <script src="portal.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" target="_blank" rel="noopener" aria-label="Metro Hospital website, opens in a new tab">
+      <img src="../assets/images/logo.svg" alt="" width="46" height="35">
+      <span>Metro Hospital</span>
+    </a>
+    <nav id="staffNav" aria-label="Staff portal" hidden>
+      <button type="button" id="openDesk" aria-current="page">Appointments <span class="nav-count" id="navPending" hidden></span></button>
+      <button type="button" id="openEditor">Website content <span class="nav-count" id="navDrafts" hidden></span></button>
+    </nav>
+    <div class="topbar-end">
+      <label class="theme-control" for="theme-mode"><span>Theme</span>
+        <select id="theme-mode">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <div class="account" id="account" hidden>
+        <span id="staffName"></span>
+        <button type="button" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p id="checking" role="status" hidden>Opening the staff portal…</p>
+
+    <section id="login" aria-labelledby="loginTitle">
+      <div class="login-panel">
+        <p class="login-lead">Call patients, confirm visits and keep the hospital website up to date.</p>
+        <svg class="pulse" viewBox="0 0 900 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 80H390L404 13L437 137L465 13L488 80H900"/>
+        </svg>
+      </div>
+      <form id="signin">
+        <h1 id="loginTitle">Staff sign in</h1>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="512" required>
+          <button type="button" id="showPassword" aria-controls="password" aria-label="Show password">Show</button>
+        </div>
+        <button type="submit" class="primary">Sign in</button>
+        <p id="loginMessage" class="notice" role="status"></p>
+        <p id="demoHelp" class="hint" hidden>Using the demo account? <a href="http://127.0.0.1:5001/admin/">Open the local demo portal</a>.</p>
+      </form>
+    </section>
+
+    <div id="workspace" hidden>
+      <section id="desk" aria-labelledby="deskTitle">
+        <div class="heading">
+          <div>
+            <h1 id="deskTitle" tabindex="-1">Appointments</h1>
+            <p class="hint" id="updated"></p>
+          </div>
+          <div class="heading-actions">
+            <button type="button" id="print">Print list</button>
+            <button type="button" id="refresh">Refresh</button>
+          </div>
+        </div>
+        <p id="message" class="notice" role="status"></p>
+
+        <div class="tabs" id="statusTabs" role="group" aria-label="Show requests by status"></div>
+
+        <div class="filters">
+          <label class="search-label">Search<input id="search" type="search" placeholder="Name, phone or reference"></label>
+          <label>Department<select id="department"><option value="">All departments</option></select></label>
+          <label>Visit date<select id="when">
+            <option value="">Any date</option>
+            <option value="today">Today</option>
+            <option value="tomorrow">Tomorrow</option>
+            <option value="week">Next 7 days</option>
+            <option value="past">Past dates</option>
+            <option value="pick">Choose a date…</option>
+          </select></label>
+          <label id="dateLabel" hidden>Date<input id="date" type="date"></label>
+          <label>Sort by<select id="sort">
+            <option value="visit">Visit date</option>
+            <option value="newest">Newest request</option>
+          </select></label>
+        </div>
+
+        <div class="list-summary"><p id="count" aria-live="polite"></p><button type="button" class="link" id="clearFilters" hidden>Clear filters</button></div>
+        <div class="list-head" id="listHead" hidden aria-hidden="true"><span>Patient</span><span>Department</span><span>Visit</span><span>Requested</span><span>Status</span><span></span></div>
+        <ul id="list" aria-label="Appointment requests"></ul>
+        <div id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyText"></p><button type="button" id="emptyAction" hidden>Show all statuses</button></div>
+      </section>
+
+      <section id="editor" aria-labelledby="editorTitle" hidden>
+        <div class="heading">
+          <div>
+            <h1 id="editorTitle" tabindex="-1">Website content</h1>
+            <p class="hint">Published changes appear the next time a visitor opens the site. Page headings are fixed.</p>
+          </div>
+          <div class="heading-actions"><a class="button" href="../" target="_blank" rel="noopener">View website</a></div>
+        </div>
+        <p id="editorMessage" class="notice" role="status"></p>
+        <button type="button" id="reloadContent" hidden>Try again</button>
+        <div class="editor-layout" id="editorLayout" hidden>
+          <div class="editor-nav">
+            <label>Find text<input id="contentSearch" type="search" placeholder="For example, OPD or phone"></label>
+            <label class="section-select">Page section<select id="contentSection"></select></label>
+            <nav id="sectionNav" aria-label="Page sections"></nav>
+          </div>
+          <div class="editor-main">
+            <h2 id="sectionTitle" aria-live="polite"></h2>
+            <div id="contentFields"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="detail" aria-labelledby="patient">
+      <div class="detail-head">
+        <div><h2 id="patient"></h2><span class="badge" id="detailStatus"></span></div>
+        <button type="button" class="close" id="closeDetail" aria-label="Close details">&times;</button>
+      </div>
+      <div class="contact"><a class="button primary" id="callPatient"></a><button type="button" id="copyPhone">Copy number</button></div>
+      <dl id="fields"></dl>
+      <div class="change">
+        <h3>Update status</h3>
+        <p class="hint">The patient is not notified automatically. Call them first.</p>
+        <div id="statusActions"></div>
+        <p id="detailMessage" class="notice" role="status"></p>
+      </div>
+    </dialog>
+  </main>
+
+  <div id="toast"><span id="toastText" role="status"></span><button type="button" id="undo" hidden>Undo</button></div>
+</body>
+</html>

@@ -27,7 +27,7 @@ The form sends `POST /api/appointments` to the Express backend, which lives in a
 
 - Opened on `localhost` (any port other than 5000), the page calls the API at `http://localhost:5000`.
 - Deployed on a real domain, it calls the API on the same domain.
-- If the API is hosted elsewhere, set its address before `main.js` loads:
+- If the API is hosted elsewhere, set its address before `js/api-config.js` loads on both the homepage and the staff portal:
 
 ```html
 <script>window.METRO_API_BASE = 'https://api.example.com';</script>

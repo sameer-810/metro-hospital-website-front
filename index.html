@@ -7,7 +7,9 @@
   <meta name="description" content="Metro Hospital, Mumbai: 24/7 emergency and inpatient care, general medicine, general and laparoscopic surgery, maternity, pediatrics and in-house diagnostics. Book an appointment online.">
   <meta name="theme-color" content="#1B3F94">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -40,12 +42,19 @@
     <div class="container utility-inner">
       <a class="utility-phone" href="tel:+919137428223">
         <svg class="icon"><use href="#i-phone"/></svg>
-        <span>24/7 Emergency: <strong>+91 91374 28223</strong></span>
+        <span>24/7 Emergency: <strong><span data-content="phone">+91 91374 28223</span></strong></span>
       </a>
       <p class="utility-hours">
         <svg class="icon"><use href="#i-clock"/></svg>
-        <span>Emergency &amp; Inpatient: 24/7 <span class="divider" aria-hidden="true">|</span> OPD: Mon–Sat, 9:00 AM – 8:00 PM</span>
+        <span><span data-content="utilityEmergency">Emergency &amp; Inpatient: 24/7</span> <span class="divider" aria-hidden="true">|</span> <span data-content="utilityOPD">OPD: Mon–Sat, 9:00 AM – 8:00 PM</span></span>
       </p>
+      <label class="theme-control" for="theme-mode">Theme
+        <select id="theme-mode">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </div>
   </div>
 
@@ -84,9 +93,9 @@
     <section id="home" class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Compassionate, Reliable &amp; Accessible Healthcare</p>
-          <h1 id="hero-title">Care you can trust, whenever your family needs it.</h1>
-          <p class="lead">
+          <p class="eyebrow" data-content="homeKicker">Compassionate, Reliable &amp; Accessible Healthcare</p>
+          <h1 id="hero-title" data-content="homeTitle">Care you can trust, whenever your family needs it.</h1>
+          <p class="lead" data-content="homeIntro">
             Metro Hospital brings experienced specialists, in-house diagnostics and
             round-the-clock emergency care together under one roof in Mumbai.
           </p>
@@ -112,20 +121,20 @@
           <dl>
             <div>
               <dt>Emergency &amp; Inpatient Care</dt>
-              <dd>Open 24 hours, every day</dd>
+              <dd data-content="summary0">Open 24 hours, every day</dd>
             </div>
             <div>
               <dt>OPD Consultations</dt>
-              <dd>Monday – Saturday, 9:00 AM – 8:00 PM</dd>
+              <dd data-content="summary1">Monday – Saturday, 9:00 AM – 8:00 PM</dd>
             </div>
             <div>
               <dt>Lead Doctor</dt>
-              <dd>Dr. Norat D. Badariya, MS (General Surgeon)</dd>
+              <dd data-content="summary2">Dr. Norat D. Badariya, MS (General Surgeon)</dd>
             </div>
           </dl>
           <a class="hero-card-phone" href="tel:+919137428223">
             <svg class="icon"><use href="#i-phone"/></svg>
-            +91 91374 28223
+            <span data-content="phone">+91 91374 28223</span>
           </a>
         </aside>
       </div>
@@ -135,47 +144,47 @@
     <section id="departments" class="section" aria-labelledby="departments-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Departments &amp; Specialties</p>
-          <h2 id="departments-title">Complete care for every stage of life</h2>
-          <p>Choose a department to request a consultation. We will pre-fill the appointment form for you.</p>
+          <p class="eyebrow" data-content="departmentsKicker">Departments &amp; Specialties</p>
+          <h2 id="departments-title" data-content="departmentsTitle">Complete care for every stage of life</h2>
+          <p data-content="departmentsIntro">Choose a department to request a consultation. We will pre-fill the appointment form for you.</p>
         </div>
 
         <ul class="card-grid">
           <li class="card">
             <span class="card-icon"><svg class="icon"><use href="#i-activity"/></svg></span>
-            <h3>General Medicine</h3>
-            <p>Fever, infections, diabetes, blood pressure, thyroid, breathing problems and routine health check-ups for adults.</p>
+            <h3 data-content="departments0Name">General Medicine</h3>
+            <p data-content="departments0Description">Fever, infections, diabetes, blood pressure, thyroid, breathing problems and routine health check-ups for adults.</p>
             <a class="card-link" href="#appointment" data-department="General Medicine">Book Consultation<span class="sr-only"> for General Medicine</span> <span aria-hidden="true">→</span></a>
           </li>
           <li class="card">
             <span class="card-icon"><svg class="icon"><use href="#i-scissors"/></svg></span>
-            <h3>General &amp; Laparoscopic Surgery</h3>
-            <p>Hernia, gallbladder stones, appendix, piles and fissure, and other planned or urgent operations, with keyhole surgery where suitable.</p>
+            <h3 data-content="departments1Name">General &amp; Laparoscopic Surgery</h3>
+            <p data-content="departments1Description">Hernia, gallbladder stones, appendix, piles and fissure, and other planned or urgent operations, with keyhole surgery where suitable.</p>
             <a class="card-link" href="#appointment" data-department="General &amp; Laparoscopic Surgery">Book Consultation<span class="sr-only"> for General and Laparoscopic Surgery</span> <span aria-hidden="true">→</span></a>
           </li>
           <li class="card">
             <span class="card-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
-            <h3>Maternity &amp; Gynecology</h3>
-            <p>Pregnancy check-ups, normal and caesarean delivery, menstrual and hormonal concerns, and women’s health screening.</p>
+            <h3 data-content="departments2Name">Maternity &amp; Gynecology</h3>
+            <p data-content="departments2Description">Pregnancy check-ups, normal and caesarean delivery, menstrual and hormonal concerns, and women’s health screening.</p>
             <a class="card-link" href="#appointment" data-department="Maternity &amp; Gynecology">Book Consultation<span class="sr-only"> for Maternity and Gynecology</span> <span aria-hidden="true">→</span></a>
           </li>
           <li class="card">
             <span class="card-icon"><svg class="icon"><use href="#i-smile"/></svg></span>
-            <h3>Pediatrics</h3>
-            <p>Newborn care, vaccinations, growth and nutrition advice, and treatment of fever, cough, stomach upsets and childhood infections.</p>
+            <h3 data-content="departments3Name">Pediatrics</h3>
+            <p data-content="departments3Description">Newborn care, vaccinations, growth and nutrition advice, and treatment of fever, cough, stomach upsets and childhood infections.</p>
             <a class="card-link" href="#appointment" data-department="Pediatrics">Book Consultation<span class="sr-only"> for Pediatrics</span> <span aria-hidden="true">→</span></a>
           </li>
           <li class="card">
             <span class="card-icon"><svg class="icon"><use href="#i-flask"/></svg></span>
-            <h3>Diagnostics &amp; Pathology Lab</h3>
-            <p>Blood and urine tests, sugar and thyroid profiles, and imaging support, done in-house so your doctor gets reports quickly.</p>
+            <h3 data-content="departments4Name">Diagnostics &amp; Pathology Lab</h3>
+            <p data-content="departments4Description">Blood and urine tests, sugar and thyroid profiles, and imaging support, done in-house so your doctor gets reports quickly.</p>
             <a class="card-link" href="#appointment" data-department="Diagnostics &amp; Pathology Lab">Book a Test Visit<span class="sr-only"> at the Diagnostics and Pathology Lab</span> <span aria-hidden="true">→</span></a>
           </li>
           <li class="card card-emergency">
             <span class="card-icon"><svg class="icon"><use href="#i-plus-square"/></svg></span>
-            <h3>24/7 Emergency Care</h3>
-            <p>Accidents and injuries, chest pain, breathing difficulty, high fever, severe pain and other urgent conditions, at any hour.</p>
-            <a class="card-link card-link-emergency" href="tel:+919137428223">Call Emergency: +91 91374 28223</a>
+            <h3 data-content="departments5Name">24/7 Emergency Care</h3>
+            <p data-content="departments5Description">Accidents and injuries, chest pain, breathing difficulty, high fever, severe pain and other urgent conditions, at any hour.</p>
+            <a class="card-link card-link-emergency" href="tel:+919137428223">Call Emergency: <span data-content="phone">+91 91374 28223</span></a>
           </li>
         </ul>
       </div>
@@ -185,9 +194,9 @@
     <section id="doctors" class="section section-tint" aria-labelledby="doctors-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Doctors &amp; Leadership</p>
-          <h2 id="doctors-title">Meet the team caring for you</h2>
-          <p>Consultations are by appointment during OPD hours. Emergency doctors are on duty around the clock.</p>
+          <p class="eyebrow" data-content="doctorsKicker">Doctors &amp; Leadership</p>
+          <h2 id="doctors-title" data-content="doctorsTitle">Meet the team caring for you</h2>
+          <p data-content="doctorsIntro">Consultations are by appointment during OPD hours. Emergency doctors are on duty around the clock.</p>
         </div>
 
         <!-- EDIT: replace the placeholder consultant cards with your doctors' real names, qualifications, photos and timings. -->
@@ -196,40 +205,40 @@
             <img src="assets/images/doctor-norat-badariya.svg" alt="Dr. Norat D. Badariya, General Surgeon" width="160" height="160" loading="lazy">
             <div class="doctor-body">
               <p class="badge">Lead Doctor</p>
-              <h3>Dr. Norat D. Badariya</h3>
-              <p class="doctor-qual">MS (General Surgery)</p>
-              <p class="doctor-specialty">General &amp; Laparoscopic Surgeon</p>
-              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> OPD: Mon–Sat, 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM</p>
+              <h3 data-content="doctors0Name">Dr. Norat D. Badariya</h3>
+              <p class="doctor-qual" data-content="doctor0qual">MS (General Surgery)</p>
+              <p class="doctor-specialty" data-content="doctor0specialty">General &amp; Laparoscopic Surgeon</p>
+              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> <span data-content="doctor0timing">OPD: Mon–Sat, 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM</span></p>
               <a class="btn btn-primary" href="#appointment" data-department="General &amp; Laparoscopic Surgery" data-doctor="Dr. Norat D. Badariya">Book with Dr. Badariya</a>
             </div>
           </li>
           <li class="doctor-card">
             <img src="assets/images/doctor-placeholder.svg" alt="Portrait placeholder for the consultant physician" width="160" height="160" loading="lazy">
             <div class="doctor-body">
-              <h3>Consultant Physician</h3>
-              <p class="doctor-qual">MD (General Medicine)</p>
-              <p class="doctor-specialty">General Medicine</p>
-              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> OPD: Mon–Sat, 9:00 AM – 1:00 PM</p>
+              <h3 data-content="doctors1Name">Consultant Physician</h3>
+              <p class="doctor-qual" data-content="doctor1qual">MD (General Medicine)</p>
+              <p class="doctor-specialty" data-content="doctor1specialty">General Medicine</p>
+              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> <span data-content="doctor1timing">OPD: Mon–Sat, 9:00 AM – 1:00 PM</span></p>
               <a class="btn btn-outline" href="#appointment" data-department="General Medicine">Book with Physician</a>
             </div>
           </li>
           <li class="doctor-card">
             <img src="assets/images/doctor-placeholder.svg" alt="Portrait placeholder for the consultant gynecologist" width="160" height="160" loading="lazy">
             <div class="doctor-body">
-              <h3>Consultant Gynecologist</h3>
-              <p class="doctor-qual">MS / DGO (Obstetrics &amp; Gynecology)</p>
-              <p class="doctor-specialty">Maternity &amp; Gynecology</p>
-              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> OPD: Mon–Sat, 11:00 AM – 2:00 PM</p>
+              <h3 data-content="doctors2Name">Consultant Gynecologist</h3>
+              <p class="doctor-qual" data-content="doctor2qual">MS / DGO (Obstetrics &amp; Gynecology)</p>
+              <p class="doctor-specialty" data-content="doctor2specialty">Maternity &amp; Gynecology</p>
+              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> <span data-content="doctor2timing">OPD: Mon–Sat, 11:00 AM – 2:00 PM</span></p>
               <a class="btn btn-outline" href="#appointment" data-department="Maternity &amp; Gynecology">Book with Gynecologist</a>
             </div>
           </li>
           <li class="doctor-card">
             <img src="assets/images/doctor-placeholder.svg" alt="Portrait placeholder for the consultant pediatrician" width="160" height="160" loading="lazy">
             <div class="doctor-body">
-              <h3>Consultant Pediatrician</h3>
-              <p class="doctor-qual">MD / DCH (Pediatrics)</p>
-              <p class="doctor-specialty">Pediatrics &amp; Newborn Care</p>
-              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> OPD: Mon–Sat, 4:00 PM – 8:00 PM</p>
+              <h3 data-content="doctors3Name">Consultant Pediatrician</h3>
+              <p class="doctor-qual" data-content="doctor3qual">MD / DCH (Pediatrics)</p>
+              <p class="doctor-specialty" data-content="doctor3specialty">Pediatrics &amp; Newborn Care</p>
+              <p class="doctor-timing"><svg class="icon"><use href="#i-clock"/></svg> <span data-content="doctor3timing">OPD: Mon–Sat, 4:00 PM – 8:00 PM</span></p>
               <a class="btn btn-outline" href="#appointment" data-department="Pediatrics">Book with Pediatrician</a>
             </div>
           </li>
@@ -241,30 +250,30 @@
     <section id="facilities" class="section" aria-labelledby="facilities-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Facilities &amp; Patient Information</p>
-          <h2 id="facilities-title">Everything you need, in one place</h2>
+          <p class="eyebrow" data-content="facilitiesKicker">Facilities &amp; Patient Information</p>
+          <h2 id="facilities-title" data-content="facilitiesTitle">Everything you need, in one place</h2>
         </div>
 
         <ul class="facility-grid">
           <li class="facility">
             <span class="card-icon"><svg class="icon"><use href="#i-plus-circle"/></svg></span>
-            <h3>24/7 Pharmacy</h3>
-            <p>Prescribed medicines and surgical supplies available on site, day and night.</p>
+            <h3 data-content="facilities0Name">24/7 Pharmacy</h3>
+            <p data-content="facilities0Description">Prescribed medicines and surgical supplies available on site, day and night.</p>
           </li>
           <li class="facility">
             <span class="card-icon"><svg class="icon"><use href="#i-flask"/></svg></span>
-            <h3>Diagnostic Lab</h3>
-            <p>In-house pathology and sample collection, with reports shared directly with your doctor.</p>
+            <h3 data-content="facilities1Name">Diagnostic Lab</h3>
+            <p data-content="facilities1Description">In-house pathology and sample collection, with reports shared directly with your doctor.</p>
           </li>
           <li class="facility">
             <span class="card-icon"><svg class="icon"><use href="#i-bed"/></svg></span>
-            <h3>General &amp; Private Wards</h3>
-            <p>Clean, comfortable general wards and private rooms with attentive nursing care.</p>
+            <h3 data-content="facilities2Name">General &amp; Private Wards</h3>
+            <p data-content="facilities2Description">Clean, comfortable general wards and private rooms with attentive nursing care.</p>
           </li>
           <li class="facility">
             <span class="card-icon"><svg class="icon"><use href="#i-truck"/></svg></span>
-            <h3>Ambulance Support</h3>
-            <p>Call our emergency number and we will help arrange ambulance transport to the hospital.</p>
+            <h3 data-content="facilities3Name">Ambulance Support</h3>
+            <p data-content="facilities3Description">Call our emergency number and we will help arrange ambulance transport to the hospital.</p>
           </li>
         </ul>
 
@@ -272,22 +281,22 @@
           <div class="visit-block">
             <h3><svg class="icon"><use href="#i-file"/></svg> Before your visit: what to carry</h3>
             <ul class="check-list">
-              <li><svg class="icon"><use href="#i-check"/></svg> A government photo ID (Aadhaar, PAN or driving licence)</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> Previous prescriptions, test reports, scans and discharge summaries</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> A list of medicines you take regularly, and any known allergies</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> Health insurance or TPA card, if you have one</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> Your appointment reference ID (starts with APT-)</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit0">A government photo ID (Aadhaar, PAN or driving licence)</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit1">Previous prescriptions, test reports, scans and discharge summaries</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit2">A list of medicines you take regularly, and any known allergies</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit3">Health insurance or TPA card, if you have one</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit4">Your appointment reference ID (starts with APT-)</span></li>
             </ul>
           </div>
           <div class="visit-block">
             <h3><svg class="icon"><use href="#i-clock"/></svg> Visiting hours &amp; good to know</h3>
             <!-- EDIT: confirm visiting hours and visitor policy with hospital administration. -->
             <ul class="check-list">
-              <li><svg class="icon"><use href="#i-check"/></svg> Visiting hours: 11:00 AM – 1:00 PM and 5:00 PM – 7:00 PM daily</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> One attendant may stay with an admitted patient</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> Please arrive 15 minutes before your OPD slot for registration</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> For blood tests, ask whether fasting is needed when we call to confirm</li>
-              <li><svg class="icon"><use href="#i-check"/></svg> In an emergency, do not wait for an appointment. Call or come in directly.</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit5">Visiting hours: 11:00 AM – 1:00 PM and 5:00 PM – 7:00 PM daily</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit6">One attendant may stay with an admitted patient</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit7">Please arrive 15 minutes before your OPD slot for registration</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit8">For blood tests, ask whether fasting is needed when we call to confirm</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg> <span data-content="visit9">In an emergency, do not wait for an appointment. Call or come in directly.</span></li>
             </ul>
           </div>
         </div>
@@ -298,16 +307,16 @@
     <section id="appointment" class="section section-tint" aria-labelledby="appointment-title">
       <div class="container appointment-inner">
         <div class="appointment-intro">
-          <p class="eyebrow">Appointment Request</p>
-          <h2 id="appointment-title">Request an OPD appointment</h2>
-          <p>Fill in the form and our front desk will call you to confirm the exact time. OPD runs Monday to Saturday, 9:00 AM – 8:00 PM.</p>
+          <p class="eyebrow" data-content="appointmentKicker">Appointment Request</p>
+          <h2 id="appointment-title" data-content="appointmentTitle">Request an OPD appointment</h2>
+          <p data-content="appointmentIntro">Fill in the form and our front desk will call you to confirm the exact time. OPD runs Monday to Saturday, 9:00 AM – 8:00 PM.</p>
 
           <div class="emergency-note" role="note">
             <h3>Is this an emergency?</h3>
             <p>Do not use this form for chest pain, breathing difficulty, heavy bleeding, injuries or other urgent problems.</p>
             <a class="btn btn-emergency" href="tel:+919137428223">
               <svg class="icon"><use href="#i-phone"/></svg>
-              Call Emergency: +91 91374 28223
+              Call Emergency: <span data-content="phone">+91 91374 28223</span>
             </a>
           </div>
         </div>
@@ -425,8 +434,8 @@
     <section id="contact" class="section" aria-labelledby="contact-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Location &amp; Contact</p>
-          <h2 id="contact-title">Find us and get in touch</h2>
+          <p class="eyebrow" data-content="contactKicker">Location &amp; Contact</p>
+          <h2 id="contact-title" data-content="contactTitle">Find us and get in touch</h2>
         </div>
 
         <div class="contact-grid">
@@ -435,7 +444,7 @@
               <span class="card-icon"><svg class="icon"><use href="#i-map-pin"/></svg></span>
               <div>
                 <h3>Address</h3>
-                <address>
+                <address data-content="address">
                   Metro Hospital<br>
                   Amar Nagar CHS, Survey No. 115 - A / 2,<br>
                   Trombay, Mumbai - 400 088
@@ -447,8 +456,8 @@
               <span class="card-icon card-icon-emergency"><svg class="icon"><use href="#i-phone"/></svg></span>
               <div>
                 <h3>Phone</h3>
-                <p>Emergency (24/7): <a href="tel:+919137428223">+91 91374 28223</a></p>
-                <p>Appointments &amp; enquiries: <a href="tel:+919137428223">+91 91374 28223</a></p>
+                <p>Emergency (24/7): <a href="tel:+919137428223"><span data-content="phone">+91 91374 28223</span></a></p>
+                <p>Appointments &amp; enquiries: <a href="tel:+919137428223"><span data-content="phone">+91 91374 28223</span></a></p>
               </div>
             </div>
 
@@ -456,16 +465,16 @@
               <span class="card-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
               <div>
                 <h3>Hours</h3>
-                <p>Emergency &amp; Inpatient Care: 24 hours, 7 days</p>
-                <p>OPD: Monday – Saturday, 9:00 AM – 8:00 PM</p>
-                <p>OPD closed on Sundays</p>
+                <p data-content="hours0">Emergency &amp; Inpatient Care: 24 hours, 7 days</p>
+                <p data-content="hours1">OPD: Monday – Saturday, 9:00 AM – 8:00 PM</p>
+                <p data-content="hours2">OPD closed on Sundays</p>
               </div>
             </div>
           </div>
 
           <div class="map-card">
             <span class="map-card-pin"><svg class="icon"><use href="#i-map-pin"/></svg></span>
-            <h3>Metro Hospital, Trombay</h3>
+            <h3><span data-content="mapTitle">Metro Hospital, Trombay</span></h3>
             <p>Amar Nagar CHS, Survey No. 115 - A / 2, Trombay, Mumbai - 400 088</p>
             <div class="map-card-actions">
               <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Metro+Hospital%2C+Amar+Nagar+CHS%2C+Trombay%2C+Mumbai+400088" target="_blank" rel="noopener noreferrer">
@@ -493,9 +502,9 @@
             <span>Metro Hospital</span>
           </span>
         </p>
-        <p class="footer-services">General • Maternity • Surgical • Pediatric</p>
-        <p>Compassionate, Reliable &amp; Accessible Healthcare.</p>
-        <p><a href="tel:+919137428223">+91 91374 28223</a> (24/7)</p>
+        <p class="footer-services"><span data-content="footerServices">General • Maternity • Surgical • Pediatric</span></p>
+        <p><span data-content="footerTagline">Compassionate, Reliable &amp; Accessible Healthcare.</span></p>
+        <p><a href="tel:+919137428223"><span data-content="phone">+91 91374 28223</span></a> (24/7)</p>
       </div>
       <nav aria-label="Footer">
         <h2>Quick links</h2>
@@ -517,6 +526,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> Metro Hospital (<span lang="hi">मेट्रो हॉस्पिटल</span>), Mumbai. All rights reserved.</p>
+      <a href="admin/">Staff portal</a>
       <p class="footer-dev">Developed by <a href="https://www.fiveminfotech.com/" target="_blank" rel="noopener noreferrer">FiveM Infotech<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
   </footer>
@@ -543,17 +553,17 @@
     </div>
     <div class="modal-body">
       <!-- EDIT: have this text reviewed by the hospital's legal/compliance advisor before going live. -->
-      <p>Metro Hospital respects your privacy. This summary explains how we handle the details you submit through this website.</p>
+      <p><span data-content="privacy0">Metro Hospital respects your privacy. This summary explains how we handle the details you submit through this website.</span></p>
       <h3>What we collect</h3>
-      <p>When you request an appointment we collect the patient’s name, phone number, chosen department, preferred doctor, preferred date and time slot, and any symptoms or notes you choose to share.</p>
+      <p><span data-content="privacy1">When you request an appointment we collect the patient’s name, phone number, chosen department, preferred doctor, preferred date and time slot, and any symptoms or notes you choose to share.</span></p>
       <h3>How we use it</h3>
-      <p>We use these details only to schedule, confirm and manage your appointment and to contact you about it. We do not sell your information or use it for unrelated marketing.</p>
+      <p><span data-content="privacy2">We use these details only to schedule, confirm and manage your appointment and to contact you about it. We do not sell your information or use it for unrelated marketing.</span></p>
       <h3>Who can see it</h3>
-      <p>Access is limited to authorised hospital staff who need it to arrange your care. We may disclose information where the law requires it.</p>
+      <p><span data-content="privacy3">Access is limited to authorised hospital staff who need it to arrange your care. We may disclose information where the law requires it.</span></p>
       <h3>How long we keep it</h3>
-      <p>Appointment requests are kept for as long as needed to provide care and meet our legal and record-keeping obligations.</p>
+      <p><span data-content="privacy4">Appointment requests are kept for as long as needed to provide care and meet our legal and record-keeping obligations.</span></p>
       <h3>Your choices</h3>
-      <p>You may ask us to correct or delete an appointment request, or withdraw your consent, by calling <a href="tel:+919137428223">+91 91374 28223</a>.</p>
+      <p><span data-content="privacy5">You may ask us to correct or delete an appointment request, or withdraw your consent, by calling</span> <a href="tel:+919137428223"><span data-content="phone">+91 91374 28223</span></a>.</p>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn btn-primary" data-close-modal>Close</button>
@@ -568,16 +578,18 @@
       </button>
     </div>
     <div class="modal-body">
-      <p>The information on this website is provided for general awareness only. It is not medical advice and is not a substitute for consultation, diagnosis or treatment by a qualified doctor.</p>
-      <p>Never ignore professional medical advice or delay seeking it because of something you have read here. Decisions about your health should be made with your doctor.</p>
-      <p>An online appointment request is not a confirmed booking until our front desk contacts you. Submitting the form does not create a doctor–patient relationship.</p>
-      <p><strong>In a medical emergency, call <a href="tel:+919137428223">+91 91374 28223</a> or go to the nearest emergency department immediately.</strong></p>
+      <p><span data-content="disclaimer0">The information on this website is provided for general awareness only. It is not medical advice and is not a substitute for consultation, diagnosis or treatment by a qualified doctor.</span></p>
+      <p><span data-content="disclaimer1">Never ignore professional medical advice or delay seeking it because of something you have read here. Decisions about your health should be made with your doctor.</span></p>
+      <p><span data-content="disclaimer2">An online appointment request is not a confirmed booking until our front desk contacts you. Submitting the form does not create a doctor–patient relationship.</span></p>
+      <p><strong>In a medical emergency, call <a href="tel:+919137428223"><span data-content="phone">+91 91374 28223</span></a> or go to the nearest emergency department immediately.</strong></p>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn btn-primary" data-close-modal>Close</button>
     </div>
   </dialog>
 
+  <script src="js/api-config.js" defer></script>
+  <script src="js/content.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

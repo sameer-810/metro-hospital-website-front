@@ -5,18 +5,7 @@
   // ---------------------------------------------------------------------------
   // Configuration
   // ---------------------------------------------------------------------------
-  // Where the Express API lives:
-  //  - Site served by the backend itself (http://localhost:5000) or deployed on
-  //    the same domain as the API  -> same origin ('').
-  //  - Site opened from another local server or straight from disk -> the
-  //    backend on localhost:5000.
-  //  - API on a different domain -> set window.METRO_API_BASE before this script.
-  var BACKEND_PORT = '5000';
-  var isLocal = ['localhost', '127.0.0.1', ''].indexOf(window.location.hostname) !== -1;
-  var API_BASE =
-    window.METRO_API_BASE ||
-    (isLocal && window.location.port !== BACKEND_PORT ? 'http://localhost:' + BACKEND_PORT : '');
-
+  var API_BASE = window.metroApiBase;
   var HOSPITAL_PHONE_DISPLAY = '+91 91374 28223';
   var HOSPITAL_PHONE_TEL = '+919137428223';
   var MAX_DAYS_AHEAD = 90;
@@ -203,8 +192,9 @@
     if (withPhone) {
       alertBox.appendChild(document.createTextNode(' You can also call us on '));
       var link = document.createElement('a');
-      link.href = 'tel:' + HOSPITAL_PHONE_TEL;
-      link.textContent = HOSPITAL_PHONE_DISPLAY;
+      var contact = document.querySelector('.utility-phone');
+      link.href = contact ? contact.href : 'tel:' + HOSPITAL_PHONE_TEL;
+      link.textContent = contact ? contact.querySelector('strong').textContent : HOSPITAL_PHONE_DISPLAY;
       alertBox.appendChild(link);
       alertBox.appendChild(document.createTextNode('.'));
     }
